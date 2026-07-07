@@ -1,0 +1,11 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.7.1
+numpy==1.26.4
+httpx==0.27.0
+# ai-agent-development stack (opcional)
+# crewai==0.28.8
+# langgraph==0.1.8
+# pydantic-ai==0.0.8
+# openai==1.30.1
+# anthropic==0.26.0

@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --jojo-gold: #ffd700;
+  --jojo-purple: #7b2dff;
+  --jojo-pink: #ff1a6d;
+  --jojo-cyan: #00e5ff;
+}
+
+html, body {
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'Orbitron', system-ui, sans-serif;
+  background: #0a0014;
+}
+
+canvas { touch-action: none; }
+
+@layer components {
+  .jojo-hud {
+    @apply font-bebas tracking-wider;
+    text-shadow: 0 0 14px rgba(255,0,170,0.55), 2px 2px 0 #000;
+  }
+  .hp-bar-jojo {
+    @apply h-[30px] md:h-[34px] border-[3px] border-jojo-gold relative overflow-hidden;
+    background: #000;
+    transform: skewX(-7deg);
+    box-shadow: 0 0 22px rgba(255,215,0,.30), inset 0 0 14px rgba(0,0,0,.85);
+  }
+  .hp-fill {
+    height: 100%;
+    transition: width 120ms linear;
+    background: repeating-linear-gradient(-45deg, #ff1a6d 0 13px, #ff5a9a 13px 26px);
+  }
+  .hp-fill.enemy {
+    background: repeating-linear-gradient(45deg, #7b2dff 0 13px, #b447ff 13px 26px);
+  }
+  .stand-meter-jojo {
+    @apply h-[12px] md:h-[14px] border-2 border-jojo-cyan relative overflow-hidden;
+    background: #0e0e18;
+    transform: skewX(-7deg);
+  }
+  .btn-jojo {
+    @apply px-5 py-2 rounded-xl font-bebas text-xl tracking-wider transition-all;
+    background: linear-gradient(90deg, #ff006a, #ffb800);
+    box-shadow: 0 8px 30px rgba(255,0,100,.38);
+    text-shadow: 1px 1px 3px #000;
+  }
+  .btn-jojo:active { transform: scale(.97); }
+  .skill-pill {
+    @apply px-3 py-[7px] md:px-4 md:py-2 rounded-lg border-2 text-center backdrop-blur;
+    min-width: 86px;
+    background: rgba(18,0,34,0.72);
+  }
+  .skill-pill.ready { border-color: #00ffcc; box-shadow: 0 0 14px rgba(0,255,204,.22); }
+  .skill-pill.cool { opacity: .52; border-color: #555; }
+  .skill-pill.active { border-color: var(--jojo-gold); background: rgba(255,215,0,.1); box-shadow: 0 0 20px rgba(255,215,0,.38); }
+  .touch-btn {
+    @apply active:scale-90 transition-transform;
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* time stop */
+.timestop-on {
+  filter: grayscale(1) brightness(.72) contrast(1.22);
+  transition: filter .18s ease;
+}
+
+/* menacing katakana */
+.menacing-kana {
+  position: fixed;
+  color: rgba(255,255,255,0.09);
+  font-family: "Black Ops One", sans-serif;
+  pointer-events: none;
+  z-index: 2;
+  animation: menacing 7.5s linear infinite;
+}
+
+/* mobile safe areas */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+
+/* hide scrollbars */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
