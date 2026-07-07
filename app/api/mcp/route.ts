@@ -66,9 +66,7 @@ const handler = createMcpHandler(
       })
     );
   },
-  {
-    capabilities: { tools: { jojo_stand_list: {}, jojo_stand_summon: {}, jojo_battle_sim: {}, jojo_deploy_vercel: {} } }
-  },
+  {},
   { basePath: "", verboseLogs: true, maxDuration: 60 }
 );
 
