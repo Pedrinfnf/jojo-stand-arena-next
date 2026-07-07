@@ -151,7 +151,7 @@ export default function Game({ playerStand, enemyStand, onExit }:{
         // special edge
         if(wantSpecial && !(player as any)._eLock){
           (player as any)._eLock = true;
-          useSpecial("player");
+          triggerSpecial("player");
         }
         if(!wantSpecial) (player as any)._eLock = false;
       }
@@ -186,7 +186,7 @@ export default function Game({ playerStand, enemyStand, onExit }:{
         e_rush = dec.rush && e_sm > 1;
         if(e_rush){ e_sm -= 1.7; if(Math.random()<0.5) doHit(enemy, player, eS, pS, true); }
         if(dec.toggleStand){ e_stand = !e_stand; }
-        if(dec.special) useSpecial("enemy");
+        if(dec.special) triggerSpecial("enemy");
         if(dec.dash){ enemy.group.position.x += Math.cos(enemy.group.rotation.y)*0.9; enemy.group.position.z += Math.sin(enemy.group.rotation.y)*-0.1 + Math.sin(enemy.group.rotation.y)*0.9; }
       }
       if(e_stand && e_sm>0){ e_sm -= 0.71; if(e_sm<=0){e_sm=0; e_stand=false;} } else if(e_sm<100) e_sm += 0.33;
@@ -228,7 +228,7 @@ export default function Game({ playerStand, enemyStand, onExit }:{
         }
       }
 
-      function useSpecial(owner:"player"|"enemy"){
+      function triggerSpecial(owner:"player"|"enemy"){
         const st = owner==="player" ? pS : eS;
         const lastAt = owner==="player" ? p_specialAt : e_specialAt;
         const nowSec = now/1000;
